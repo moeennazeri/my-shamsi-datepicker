@@ -1,0 +1,49 @@
+<div class="datepicker-container" (click)="$event.stopPropagation()">
+  
+  <div class="input-wrapper">
+    <input
+      class="datepicker-input"
+      [value]="displayValue"
+      readonly
+      (click)="toggleCalendar()"
+      placeholder="تاریخ را انتخاب کنید"
+    />
+
+    <button 
+      *ngIf="displayValue" 
+      class="clear-btn" 
+      (click)="clearDate(); $event.stopPropagation()" 
+      title="پاک کردن تاریخ"
+      type="button"
+    >
+      ✖
+    </button>
+  </div>
+
+  <div class="calendar-popup" *ngIf="showCalendar">
+    <div class="calendar-header">
+      <select [(ngModel)]="year" (change)="generateCalendar()">
+        <option *ngFor="let y of years" [value]="y">{{ toPersianNumber(y) }}</option>
+      </select>
+
+      <select [(ngModel)]="month" (change)="generateCalendar()">
+        <option *ngFor="let m of months; let i = index" [value]="i + 1">
+          {{ m }}
+        </option>
+      </select>
+    </div>
+
+    <div class="calendar-grid">
+      <div class="day-name" *ngFor="let d of dayNames">{{ d }}</div>
+      <div
+        class="day-cell"
+        *ngFor="let day of calendarDays"
+        [class.empty]="day === 0"
+        [class.selected]="isSelected(day)"
+        (click)="day !== 0 && selectDate(day)"
+      >
+        {{ day !== 0 ? toPersianNumber(day) : '' }}
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,109 @@
+.datepicker-container {
+  position: relative;
+  display: inline-block;
+  font-family: 'tahoma', sans-serif;
+  
+  
+}
+
+.datepicker-input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 170px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: right;
+}
+
+.calendar-popup {
+  position: absolute;
+  top: 42px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  z-index: 1000;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  min-width: 220px;
+ 
+  
+}
+
+.calendar-header select {
+  padding: 4px 6px;
+  font-size: 14px;
+  margin: 0 4px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: white;
+}
+
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+
+.day-name {
+  font-weight: bold;
+  color: #666;
+}
+
+.day-cell {
+  padding: 6px 0;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.day-cell:hover {
+  background-color: #eee;
+}
+
+.day-cell.selected {
+  background-color: #1976d2;
+  color: white;
+}
+
+.day-cell.empty {
+  visibility: hidden;
+}
+
+.confirm-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 6px;
+  border: none;
+  background: #1976d2;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.confirm-btn:hover {
+  background: #125aaa;
+}
+
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.clear-btn {
+  position: absolute;
+  left: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #888;
+}
+
+.clear-btn:hover {
+  color: rgba(79, 35, 174, 0.844);
+}
